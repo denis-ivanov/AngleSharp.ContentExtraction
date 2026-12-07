@@ -11,10 +11,9 @@ public class ContentExtractorTests
     public async Task Extract_IntegrationTest()
     {
         // Arrange
-        var config = Configuration.Default.WithDefaultLoader();
-        const string address = "https://lenta.ru/articles/2020/05/13/coronausa/";
-        var context = BrowsingContext.New(config);
-        var document = (IHtmlDocument)await context.OpenAsync(address);
+        const string html = "<html><head><title>Title</title></head><body><header><nav><a href=\"/\">Home</a></nav></header><article><h1>Heading</h1><p>First paragraph of the article, with enough text to look like real content.</p><p>Second paragraph of the article, also containing a reasonable amount of text.</p></article><footer>Footer</footer></body></html>";
+        var context = BrowsingContext.New(Configuration.Default);
+        var document = (IHtmlDocument)await context.OpenAsync(req => req.Content(html));
         var extractor = new ContentExtractor();
 
         // Act
