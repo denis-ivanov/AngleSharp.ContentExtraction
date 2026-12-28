@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AngleSharp.ContentExtraction.IntegrationTests/AngleSharp.ContentExtraction.IntegrationTests.csproj" />
+  <Project Path="AngleSharp.ContentExtraction/AngleSharp.ContentExtraction.csproj" />
+</Solution>
